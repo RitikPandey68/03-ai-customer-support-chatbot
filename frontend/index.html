@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniChat AI — Next-Gen AI Customer Support Agent</title>
+  <meta name="description" content="Empower your business with OmniChat AI. Real-time customer support chatbot with NLP sentiment analysis, multi-agent routing, and detailed analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon"><i class="fas fa-robot"></i></div>
+        <span class="brand-name">OmniChat<span class="brand-accent">AI</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('demo')">Live Chat Demo</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('analytics')">Analytics</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('customizer')">Widget Customizer</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <span class="status-indicator"><span class="dot green"></span> Live Service Active</span>
+        <button class="btn-primary-sm" onclick="showSection('demo')">Try Demo</button>
+        <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HOME SECTION ========== -->
+  <section class="section" id="section-home">
+    <div class="hero-container">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Revolutionizing Customer Experience with LLMs
+        </div>
+        <h1 class="hero-title">
+          Delight Customers Instantly<br />
+          With <span class="gradient-text">Autonomous AI Agents</span>
+        </h1>
+        <p class="hero-subtitle">
+          OmniChat AI handles up to 80% of routine inquiries autonomously. Powered by advanced sentiment analysis and dynamic RAG databases for zero-latency, context-aware support.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-hero-primary" onclick="showSection('demo')">
+            <i class="fas fa-comments"></i> Start Interactive Demo
+          </button>
+          <button class="btn-hero-outline" onclick="showSection('analytics')">
+            <i class="fas fa-chart-line"></i> View Real-Time Analytics
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="metrics-strip">
+        <div class="metric-card glass-card">
+          <div class="metric-icon green"><i class="fas fa-bolt"></i></div>
+          <div class="metric-info">
+            <h4>&lt; 1 sec</h4>
+            <p>Average Response Time</p>
+          </div>
+        </div>
+        <div class="metric-card glass-card">
+          <div class="metric-icon blue"><i class="fas fa-smile"></i></div>
+          <div class="metric-info">
+            <h4>96.4%</h4>
+            <p>Customer Satisfaction</p>
+          </div>
+        </div>
+        <div class="metric-card glass-card">
+          <div class="metric-icon purple"><i class="fas fa-shield-halved"></i></div>
+          <div class="metric-info">
+            <h4>80%</h4>
+            <p>Deflection Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Overview -->
+    <div class="features-overview container" id="about">
+      <h2 class="section-title text-center">Engineered for Modern Enterprise Support</h2>
+      <p class="section-sub text-center">Out-of-the-box features designed to integrate seamlessly into your workspace</p>
+      <div class="features-grid">
+        <div class="feat-card glass-card">
+          <i class="fas fa-brain feat-icon text-indigo"></i>
+          <h3>Context-Aware RAG Support</h3>
+          <p>Integrates with your documentation and knowledge base using vector database lookups for high accuracy answers.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <i class="fas fa-face-smile feat-icon text-pink"></i>
+          <h3>Sentiment Analysis</h3>
+          <p>Real-time detection of user frustration shifts chat to senior humans instantly, preventing negative escalations.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <i class="fas fa-shuffle feat-icon text-cyan"></i>
+          <h3>Smart Agent Routing</h3>
+          <p>Dynamically forwards chats to specialised profiles: Tech Support, Billing, Sales, or Human Agents.</p>
+        </div>
+        <div class="feat-card glass-card">
+          <i class="fas fa-sliders feat-icon text-gold"></i>
+          <h3>Tailor-Made Widgets</h3>
+          <p>Completely customize UI color schemas, icons, greetings, and bot characteristics to fit your website aesthetics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIVE CHAT DEMO SECTION ========== -->
+  <section class="section container" id="section-demo" style="display:none">
+    <div class="demo-layout">
+      <!-- Left side: Configuration and AI Log Inspector -->
+      <div class="demo-config-panel">
+        <div class="glass-card config-box">
+          <h3>Chat Agent Simulator</h3>
+          <p class="panel-subtext">Toggle agents to test custom business logic and response profiles.</p>
+          
+          <div class="agent-selector-grid">
+            <div class="agent-pill active" onclick="setSimulatedAgent('general', this)">
+              <div class="pill-dot green"></div>
+              <span>General Assistant</span>
+            </div>
+            <div class="agent-pill" onclick="setSimulatedAgent('billing', this)">
+              <div class="pill-dot blue"></div>
+              <span>Billing & Finance</span>
+            </div>
+            <div class="agent-pill" onclick="setSimulatedAgent('tech', this)">
+              <div class="pill-dot red"></div>
+              <span>Tech Specialist</span>
+            </div>
+            <div class="agent-pill" onclick="setSimulatedAgent('sales', this)">
+              <div class="pill-dot purple"></div>
+              <span>Growth & Sales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card inspector-box" style="margin-top:1.25rem">
+          <div class="inspector-header">
+            <h3><i class="fas fa-microchip"></i> AI Cog Engine Log</h3>
+            <button class="btn-clear-logs" onclick="clearInspectorLogs()">Clear</button>
+          </div>
+          <div class="inspector-logs" id="inspectorLogs">
+            <div class="log-entry system"><span class="log-time">[01:54:12]</span> Core Agent Ready. Vector indexes loaded.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Beautiful Interactive Chat Widget -->
+      <div class="chat-widget-container">
+        <div class="chat-widget glass-card" id="chatWidgetContainer">
+          <div class="chat-widget-header" id="widgetHeader">
+            <div class="bot-avatar-header" id="widgetAvatar">🤖</div>
+            <div class="bot-info-header">
+              <h4 id="widgetBotName">OmniBot</h4>
+              <span id="widgetSubStatus"><span class="pulse-dot"></span> Online | General Help</span>
+            </div>
+            <div class="widget-header-actions">
+              <button class="header-action-btn" title="Refresh conversation" onclick="resetChatHistory()"><i class="fas fa-arrows-rotate"></i></button>
+            </div>
+          </div>
+
+          <!-- Chat messages area -->
+          <div class="chat-messages-body" id="chatMessagesBody">
+            <div class="msg bot">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-bubble">
+                Hello! I am your OmniChat assistant. How can I help you today? You can ask me about services, payment issues, or request developer access!
+              </div>
+            </div>
+          </div>
+
+          <!-- Typing indicator -->
+          <div class="typing-indicator-wrap" id="typingIndicator" style="display:none">
+            <div class="ti-dots"><span></span><span></span><span></span></div>
+            <span class="ti-text">Agent is formulating response...</span>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="chat-input-row">
+            <input type="text" id="chatInputField" placeholder="Type your message here..." onkeydown="handleChatSubmit(event)" />
+            <button class="btn-send-message" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+          <div class="chat-widget-footer">
+            <i class="fas fa-shield-halved"></i> Secured by OmniChat AI Sentiment Filtering
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ANALYTICS SECTION ========== -->
+  <section class="section container" id="section-analytics" style="display:none">
+    <div class="page-header-row">
+      <h2>Real-Time Live Analytics</h2>
+      <div class="date-selector">
+        <select class="analytics-select" onchange="generateMockAnalytics()"><option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option></select>
+      </div>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="analytics-kpi-grid">
+      <div class="kpi-card glass-card">
+        <div class="kpi-header"><span class="kpi-title">Total Chats</span><i class="fas fa-comments kpi-icon text-indigo"></i></div>
+        <div class="kpi-value" id="kpiTotalChats">1,280</div>
+        <div class="kpi-footer green"><i class="fas fa-arrow-up"></i> +12% from yesterday</div>
+      </div>
+      <div class="kpi-card glass-card">
+        <div class="kpi-header"><span class="kpi-title">Average CSAT</span><i class="fas fa-star kpi-icon text-gold"></i></div>
+        <div class="kpi-value" id="kpiCSAT">4.82 / 5</div>
+        <div class="kpi-footer green"><i class="fas fa-arrow-up"></i> +0.05 index boost</div>
+      </div>
+      <div class="kpi-card glass-card">
+        <div class="kpi-header"><span class="kpi-title">Deflection Rate</span><i class="fas fa-shield-halved kpi-icon text-cyan"></i></div>
+        <div class="kpi-value" id="kpiDeflection">82.4%</div>
+        <div class="kpi-footer"><i class="fas fa-check"></i> Standard Target Reached</div>
+      </div>
+      <div class="kpi-card glass-card">
+        <div class="kpi-header"><span class="kpi-title">Frustrated Users Detected</span><i class="fas fa-face-frown-open kpi-icon text-pink"></i></div>
+        <div class="kpi-value" id="kpiFrustrated">14</div>
+        <div class="kpi-footer red"><i class="fas fa-arrow-up"></i> Immediate handovers completed</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="analytics-charts-row">
+      <div class="chart-box glass-card" style="flex:2">
+        <h3>Hourly Chat Load & Handover Escalations</h3>
+        <canvas id="chatsChart" height="220"></canvas>
+      </div>
+      <div class="chart-box glass-card" style="flex:1">
+        <h3>User Sentiment Distribution</h3>
+        <canvas id="sentimentChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Live Active Chats Feed -->
+    <div class="glass-card" style="padding:1.5rem;margin-top:1.5rem">
+      <h3 style="margin-bottom:1rem;font-size:0.95rem">Recent Handover Logs to Human Specialists</h3>
+      <table class="analytics-table">
+        <thead>
+          <tr><th>Timestamp</th><th>User ID</th><th>Last Query</th><th>Sentiment Match</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="handoverTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== CUSTOMIZER SECTION ========== -->
+  <section class="section container" id="section-customizer" style="display:none">
+    <div class="customizer-layout">
+      <!-- Controls -->
+      <div class="customizer-controls glass-card">
+        <h3>Customize Widget Settings</h3>
+        <p class="panel-subtext">Stylize the customer support bubble widget layout</p>
+
+        <div class="control-group">
+          <label>Bot Name</label>
+          <input type="text" class="customizer-input" id="cfgBotName" value="OmniBot" oninput="updateCustomizerWidget()" />
+        </div>
+
+        <div class="control-group">
+          <label>Greeting Header Message</label>
+          <input type="text" class="customizer-input" id="cfgGreeting" value="Hello! How can I help you today?" oninput="updateCustomizerWidget()" />
+        </div>
+
+        <div class="control-group">
+          <label>Primary Theme Color</label>
+          <div class="color-picker-row">
+            <input type="color" class="customizer-color-picker" id="cfgThemeColor" value="#6366f1" oninput="updateCustomizerWidget()" />
+            <span id="cfgThemeColorLabel">#6366f1</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Widget Avatar Emoji</label>
+          <select class="customizer-input" id="cfgAvatar" onchange="updateCustomizerWidget()">
+            <option value="🤖">🤖 Robot</option>
+            <option value="👩‍💻">👩‍💻 Agent Female</option>
+            <option value="👨‍💻">👨‍💻 Agent Male</option>
+            <option value="💬">💬 Chat Bubble</option>
+            <option value="✨">✨ Stars</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Widget Theme Mode</label>
+          <div class="radio-row">
+            <label class="radio-label"><input type="radio" name="cfgThemeMode" value="dark" checked onchange="updateCustomizerWidget()" /> Dark</label>
+            <label class="radio-label"><input type="radio" name="cfgThemeMode" value="light" onchange="updateCustomizerWidget()" /> Light</label>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width:100%" onclick="saveCustomizerWidgetSettings()">
+          <i class="fas fa-save"></i> Save Widget Schema
+        </button>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="customizer-preview-area">
+        <h3>Live Widget Preview</h3>
+        <div class="preview-wrap">
+          <!-- Widget -->
+          <div class="chat-widget glass-card" id="previewWidget" style="max-width:380px;height:480px">
+            <div class="chat-widget-header" id="pWidgetHeader" style="background:#6366f1">
+              <div class="bot-avatar-header" id="pWidgetAvatar">🤖</div>
+              <div class="bot-info-header">
+                <h4 id="pWidgetBotName">OmniBot</h4>
+                <span>Online | Instant Helper</span>
+              </div>
+            </div>
+            <div class="chat-messages-body" style="background:rgba(255,255,255,0.01)">
+              <div class="msg bot">
+                <div class="msg-avatar" id="pMsgAvatar">🤖</div>
+                <div class="msg-bubble" id="pWidgetMsg">Hello! How can I help you today?</div>
+              </div>
+            </div>
+            <div class="chat-input-row" style="border-top:1px solid rgba(255,255,255,0.05)">
+              <input type="text" placeholder="Type a message..." disabled style="background:rgba(255,255,255,0.02)" />
+              <button class="btn-send-message" disabled style="background:none"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Support Team Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-info glass-card">
+          <div class="ci-item"><i class="fas fa-envelope text-indigo"></i><div><strong>support@omnichat.ai</strong><p>For API questions and SLA alerts</p></div></div>
+          <div class="ci-item"><i class="fas fa-headset text-cyan"></i><div><strong>+1 800-OMNI-SUPPORT</strong><p>24/7 Enterprise Tier Line</p></div></div>
+          <div class="ci-item"><i class="fas fa-circle-info text-pink"></i><div><strong>General Inquiries</strong><p>info@omnichat.ai</p></div></div>
+        </div>
+        <div class="contact-form glass-card">
+          <div class="form-group"><label>Name</label><input type="text" class="form-input" placeholder="Your name" /></div>
+          <div class="form-group"><label>Business Email</label><input type="email" class="form-input" placeholder="name@company.com" /></div>
+          <div class="form-group"><label>Message</label><textarea class="form-input" style="min-height:100px" placeholder="How can we assist?"></textarea></div>
+          <button class="btn-submit">Submit Ticket</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <div class="brand-name">OmniChat<span>AI</span></div>
+        <p>Advanced LLM-powered support platform with context-aware RAG vector search.</p>
+      </div>
+      <div class="footer-links-col"><h4>Product</h4><a href="#about">Features</a><a href="#">Security</a><a href="#">RAG API</a></div>
+      <div class="footer-links-col"><h4>Docs</h4><a href="#">Widgets Setup</a><a href="#">Webhooks</a><a href="#">Integrations</a></div>
+      <div class="footer-links-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">SLA Agreement</a></div>
+    </div>
+    <div class="footer-bottom container">
+      <p>© 2024 OmniChat AI. All rights reserved. | Built with Advanced NLP Technology 🤖</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
